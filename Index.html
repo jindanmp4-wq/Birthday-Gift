@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dceeff">
+<title>A Little Universe for You ♡</title>
+<style>
+:root{
+  --ink:#29445e; --muted:#71879c; --blue:#a9d4f5; --blue2:#dceeff;
+  --pale:#f4f9ff; --white:#fff; --pink:#f4dce8; --line:#d8e8f6;
+  --shadow:0 18px 55px rgba(65,112,151,.13);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family: ui-rounded,"Nunito", "Avenir Next", system-ui, -apple-system, sans-serif;
+  background:linear-gradient(180deg,#eaf5ff 0%,#f8fbff 42%,#f4f8ff 100%);
+  overflow-x:hidden;
+}
+button{font:inherit}
+a{color:inherit}
+.wrap{width:min(100% - 30px,720px);margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;color:#66829c;font-size:12px;letter-spacing:.08em}
+.logo{font-weight:800;color:#426783}
+.pill{border:1px solid #d1e4f4;background:#ffffffa8;border-radius:999px;padding:8px 12px}
+.hero{min-height:88svh;display:grid;place-items:center;text-align:center;position:relative;padding:40px 0 70px}
+.hero-card{position:relative;width:100%;max-width:560px;padding:36px 22px 34px;border:1px solid #ffffff;border-radius:34px;background:rgba(255,255,255,.58);box-shadow:var(--shadow);overflow:hidden}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#7696b2;font-weight:800}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(43px,10vw,70px);line-height:.98;letter-spacing:-.055em;margin:20px 0 14px;color:#527da1}
+h1 em{font-weight:400;color:#91b9da}
+.sub{font-size:14px;line-height:1.8;color:#71879c;max-width:360px;margin:0 auto}
+.primary{border:0;border-radius:999px;background:#6f9fc7;color:white;padding:14px 22px;margin-top:26px;box-shadow:0 8px 20px #82afd044;cursor:pointer;transition:.2s}
+.primary:active{transform:scale(.97)}
+.seal{width:145px;height:112px;margin:22px auto 12px;display:block;filter:drop-shadow(0 8px 8px #8eb5d433)}
+.spark{position:absolute;color:#a3c8e8;animation:float 4s ease-in-out infinite}
+.s1{top:13%;left:12%;font-size:22px}.s2{top:22%;right:12%;font-size:17px;animation-delay:1s}.s3{bottom:13%;left:16%;font-size:16px;animation-delay:2s}.s4{bottom:18%;right:15%;font-size:24px;animation-delay:.5s}
+@keyframes float{50%{transform:translateY(-10px) rotate(8deg)}}
+section{padding:56px 0}
+.section-label{text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8ba7bf;font-weight:800}
+h2{font-family:Georgia,serif;font-size:clamp(30px,7vw,42px);font-weight:400;text-align:center;margin:10px 0 12px;color:#527da1}
+.intro{text-align:center;color:#7b91a5;font-size:14px;line-height:1.8;max-width:470px;margin:0 auto 28px}
+.note{background:#fff;border:1px solid var(--line);border-radius:25px;padding:24px;box-shadow:var(--shadow)}
+.birthday-note{text-align:center;background:linear-gradient(145deg,#fff,#eff7ff)}
+.birthday-note p{line-height:1.9;color:#657f97;font-size:15px;margin:10px 0}
+.tiny{font-size:11px;color:#91a7ba}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.memory{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;min-height:145px}
+.memory .icon{font-size:25px}
+.memory h3{font-family:Georgia,serif;font-size:20px;font-weight:400;margin:12px 0 6px;color:#5e86a8}
+.memory p{font-size:12px;line-height:1.65;color:#8195a8;margin:0}
+.playlist{display:flex;align-items:center;gap:15px}
+.disc{width:68px;height:68px;flex:0 0 auto;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#8bb8dc 9% 13%,#c6e1f7 14% 100%);box-shadow:0 6px 18px #8db6d633}
+.playlist h3{margin:0 0 5px;font-family:Georgia,serif;font-weight:400;font-size:22px}
+.playlist p{font-size:12px;color:#8297aa;line-height:1.6;margin:0}
+.text-link{display:inline-block;margin-top:14px;color:#5889b2;font-size:12px;text-decoration:none;border-bottom:1px solid #b8d5ed;padding-bottom:3px}
+.letter{background:linear-gradient(145deg,#fff,#f1f8ff);text-align:center}
+.envelope-wrap{display:grid;place-items:center;margin:24px auto}
+.envelope{width:190px;height:125px;position:relative;border:0;background:#c6e1f6;border-radius:12px;cursor:pointer;box-shadow:0 10px 25px #91b8d433;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:#dceeff;clip-path:polygon(0 0,100% 0,50% 58%)}
+.envelope:after{content:"♡";position:absolute;left:0;right:0;top:46px;color:#719fc4;font-size:28px}
+.letter-content{display:none;text-align:left;max-width:480px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:23px;line-height:1.9;color:#647f97;font-size:14px;white-space:pre-line}
+.letter-content.show{display:block;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+footer{text-align:center;padding:35px 0 50px;color:#8aa1b5;font-size:11px;letter-spacing:.04em}
+footer strong{color:#6b95b8}
+.bubble{position:fixed;pointer-events:none;z-index:10;animation:pop 1.8s ease-out forwards;font-size:18px}
+@keyframes pop{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-130px) translateX(var(--dx)) scale(1.3)}}
+@media(max-width:430px){.wrap{width:min(100% - 24px,720px)}.hero-card{padding:30px 16px}.grid{gap:10px}.memory{padding:15px;min-height:150px}.note{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span class="logo">little blue universe ♡</span><span class="pill">24 · 12</span></nav>
+  <header class="hero" id="home">
+    <span class="spark s1">✦</span><span class="spark s2">♡</span><span class="spark s3">✧</span><span class="spark s4">⋆</span>
+    <div class="hero-card">
+      <div class="eyebrow">a tiny birthday surprise</div>
+      <svg class="seal" viewBox="0 0 180 135" role="img" aria-label="Cute little seal illustration">
+        <ellipse cx="91" cy="83" rx="57" ry="38" fill="#c6e1f3"/>
+        <ellipse cx="48" cy="99" rx="22" ry="11" transform="rotate(-22 48 99)" fill="#a9cfe9"/>
+        <ellipse cx="132" cy="99" rx="22" ry="11" transform="rotate(22 132 99)" fill="#a9cfe9"/>
+        <circle cx="72" cy="70" r="4" fill="#496b86"/><circle cx="108" cy="70" r="4" fill="#496b86"/>
+        <ellipse cx="90" cy="82" rx="7" ry="5" fill="#547b9b"/>
+        <path d="M83 89 Q90 96 97 89" fill="none" stroke="#547b9b" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="59" cy="82" rx="8" ry="5" fill="#efcbd9" opacity=".8"/><ellipse cx="121" cy="82" rx="8" ry="5" fill="#efcbd9" opacity=".8"/>
+        <path d="M80 46 Q90 34 100 46" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M89 36 Q98 24 105 34 Q99 43 89 36" fill="#eebfd3"/>
+      </svg>
+      <h1>My favorite<br><em>person.</em></h1>
+      <p class="sub">A little something made just for you.<br>Hope this makes your day feel a bit more special.</p>
+      <button class="primary" onclick="document.querySelector('#birthday').scrollIntoView({behavior:'smooth'});sprinkle(event)">open your little gift ↗</button>
+      <div class="tiny" style="margin-top:18px">made with a little extra thought</div>
+    </div>
+  </header>
+
+  <section id="birthday">
+    <div class="section-label">01 · today is yours</div>
+    <h2>Happy birthday!</h2>
+    <p class="intro">To my favorite person, on your special day.</p>
+    <div class="note birthday-note">
+      <div style="font-size:28px">🫧 🎂 🦭</div>
+      <p>Wishing you a year filled with soft mornings, unexpected happiness, kind people, and little moments that make you smile.</p>
+      <p>Semoga hal-hal baik selalu menemukan jalan ke kamu. Keep being your lovely self, okay?</p>
+      <div class="tiny">you deserve all the good things ♡</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">02 · tiny reminders</div>
+    <h2>Little things for you</h2>
+    <p class="intro">A few things I hope you never forget.</p>
+    <div class="grid">
+      <article class="memory"><div class="icon">☁️</div><h3>Take it slow</h3><p>You don't have to figure everything out today. One little step at a time.</p></article>
+      <article class="memory"><div class="icon">🩵</div><h3>You matter</h3><p>Your presence makes ordinary days feel a little less ordinary.</p></article>
+      <article class="memory"><div class="icon">🦭</div><h3>Stay silly</h3><p>Keep your cute little interests and the things that make you, you.</p></article>
+      <article class="memory"><div class="icon">🌷</div><h3>Be gentle</h3><p>Especially with yourself. You deserve the same kindness you give others.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">03 · a song or two</div>
+    <h2>Sounds like you</h2>
+    <p class="intro">A tiny soundtrack for your birthday. Add your own playlist when you're ready.</p>
+    <div class="note playlist">
+      <div class="disc"></div>
+      <div>
+        <h3>a playlist for you</h3>
+        <p>soft songs · blue skies · little daydreams</p>
+        <a class="text-link" id="playlistLink" href="https://open.spotify.com/" target="_blank" rel="noopener">open playlist ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="letter">
+    <div class="section-label">04 · one last thing</div>
+    <h2>A little letter</h2>
+    <p class="intro">There's a small note waiting for you.</p>
+    <div class="envelope-wrap"><button class="envelope" id="openLetter" aria-label="Open the letter" onclick="toggleLetter()"> </button></div>
+    <div class="tiny" id="letterHint">tap the envelope to open ♡</div>
+    <div class="letter-content" id="letterContent">Hey, you.
+
+I hope today reminds you how appreciated you are. Thank you for being someone I can talk to, laugh with, and share little things with.
+
+I may not always know the perfect words, but I genuinely wish you happiness — not just today, but on the ordinary days too.
+
+Enjoy your day, okay? Jangan lupa senyum. The world is a little nicer with you in it.
+
+— someone who's glad to know you ♡</div>
+  </section>
+  <footer>
+    <div style="font-size:20px;margin-bottom:8px">✧ 🦭 ✧</div>
+    <strong>made just for you</strong><br>
+    <span>with warm wishes, from a little distance away.</span>
+  </footer>
+</div>
+<script>
+function sprinkle(e){
+  const x=e.clientX||window.innerWidth/2, y=e.clientY||window.innerHeight/2;
+  for(let i=0;i<9;i++){
+    const b=document.createElement('span'); b.className='bubble'; b.textContent=['♡','✦','🩵','✧'][i%4];
+    b.style.left=(x+(Math.random()*90-45))+'px'; b.style.top=(y+(Math.random()*30-15))+'px';
+    b.style.setProperty('--dx',(Math.random()*100-50)+'px'); document.body.appendChild(b);
+    setTimeout(()=>b.remove(),1900);
+  }
+}
+function toggleLetter(){
+  const c=document.getElementById('letterContent'), h=document.getElementById('letterHint');
+  c.classList.toggle('show');
+  h.textContent=c.classList.contains('show')?'a little note, just for you ♡':'tap the envelope to open ♡';
+  if(c.classList.contains('show'))sprinkle({clientX:window.innerWidth/2,clientY:window.innerHeight*.65});
+}
+document.querySelectorAll('.memory').forEach(card=>{
+  card.addEventListener('click',()=>sprinkle({clientX:window.innerWidth/2,clientY:window.innerHeight*.7}));
+});
+</script>
+</body>
+</html>
